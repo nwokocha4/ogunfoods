@@ -65,6 +65,7 @@ Legend: `[ ]` not done · `[x]` done
 - [ ] In Supabase, go to **Authentication → Providers**.
 - [ ] Find **Phone** and make sure it is **enabled**.
 - [ ] For testing, set the OTP to a **fixed test code** (e.g. `123456`) so you don't need real SMS. You can change this before going live.
+- [ ] If using a **Send SMS hook**, set its URL to the live hook on your deployed domain (for example `https://your-site.vercel.app/api/auth/send-sms`). A hook URL pointing to a preview/deployment domain that no longer exists makes code requests fail with `hook_timeout_after_retry`, so no code is ever created to verify.
 - [ ] Still under **Authentication**, open **URL Configuration** and add your site URL once you have it from Vercel (step 3) — e.g. `https://your-app.vercel.app`.
 
 ---

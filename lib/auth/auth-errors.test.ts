@@ -11,6 +11,8 @@ const cases: Array<[unknown, string, string]> = [
    "Wait about a minute", "rate limit code"],
   [{ code: "", message: "SMS sending failed" },
    "could not send", "sms failure"],
+  [{ code: "hook_timeout_after_retry", message: "Failed to reach hook after maximum retries" },
+   "temporarily unavailable", "hook timeout"],
   [{ code: "sms_send_failed",
      message: "Error sending confirmation OTP to provider: No Twilio trial phone number is assigned for messaging to this destination number. Please add the 'to' number as a verified recipient." },
    "Verified Caller ID", "twilio trial (real message from Supabase)"],

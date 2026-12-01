@@ -55,6 +55,15 @@ export function plainAuthError(error: unknown): string {
     return "This number is not allowed to receive codes yet. During setup, the Twilio trial account only sends to numbers added to its Verified Caller ID list.";
   }
 
+  // Supabase could not reach our SMS hook before its own retry window
+  // closed. This has nothing to do with the code the customer typed.
+  if (
+    both.includes("hook_timeout") ||
+    both.includes("failed to reach hook")
+  ) {
+    return "The code service is temporarily unavailable. Please try again shortly.";
+  }
+
   // Phone number we cannot send to, or SMS not switched on.
   if (
     both.includes("phone") && both.includes("not") ||

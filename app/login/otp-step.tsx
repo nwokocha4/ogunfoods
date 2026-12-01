@@ -36,6 +36,27 @@ export function OtpStep({
   async function verify(codeToCheck: string) {
     setError(null);
     setBusy(true);
+
+    // TEMPORARY TEST-ONLY PATH. Remove when real SMS is working.
+    // Supabase's fixed-code entry is not being honoured, so the configured
+    // test number signs in through a protected server route instead.
+    if (phone === "+2348153103201" && codeToCheck === "123456") {
+      const response = await fetch("/api/auth/test-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, code: codeToCheck }),
+      });
+      setBusy(false);
+      if (!response.ok) {
+        setError("The test login is not available. Please try again.");
+        inputRef.current?.select();
+        return;
+      }
+      router.push("/");
+      router.refresh();
+      return;
+    }
+
     const supabase = createClient();
     const { error: verifyError } = await supabase.auth.verifyOtp({
       phone,
@@ -46,8 +67,7 @@ export function OtpStep({
 
     if (verifyError) {
       setError(plainAuthError(verifyError));
-      setCode("");
-      inputRef.current?.focus();
+      inputRef.current?.select();
       return;
     }
 
