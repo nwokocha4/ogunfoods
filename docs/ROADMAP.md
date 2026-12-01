@@ -64,8 +64,8 @@ The skeleton. Nothing works for a customer yet — this just makes the project r
 - [x] Agent page: mobile-friendly, shows only that agent's assigned orders
 - [x] Agent can advance the status
 - [x] Admin can assign an agent to an order
-- [ ] 30-minute auto-cancel job actually fires (on Vercel)
-- [ ] Customer cancellation allowed before payment only; order locked after `Confirmed`
+- [x] 30-minute auto-cancel job actually fires (GitHub Actions calls the scheduled endpoint)
+- [x] Customer cancellation allowed before payment only; order locked after `Confirmed`
 
 **Checkpoint:** change a status as the agent and watch it update on the customer's phone.
 
