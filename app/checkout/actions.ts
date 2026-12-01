@@ -25,6 +25,19 @@ export async function placeOrder(formData: FormData) {
   const notes = String(formData.get("notes") ?? "").trim();
   if (!name || !phone || !address || !areaId) redirect("/checkout");
 
+  // Keep the name on the profile too, so checkout can prefill it next time.
+  // This is the first thing a new customer gives us, and profiles already
+  // allow people to update their own row.
+  const { error: profileError } = await supabase
+    .from("profiles")
+    .update({ full_name: name })
+    .eq("id", user.id);
+
+  if (profileError) {
+    console.error("Could not save customer name:", profileError);
+    redirect("/checkout");
+  }
+
   const { data, error } = await supabase.rpc("place_order", {
     p_name: name,
     p_phone: phone,

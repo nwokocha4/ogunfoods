@@ -128,7 +128,7 @@ export default async function CheckoutPage() {
             type="text"
             autoComplete="name"
             required
-            defaultValue={profile?.full_name ?? ""}
+            defaultValue={profile?.full_name?.trim() ?? ""}
             placeholder="e.g. Adaeze Okafor"
             className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
           />
