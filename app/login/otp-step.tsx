@@ -39,8 +39,9 @@ export function OtpStep({
 
     // TEMPORARY TEST-ONLY PATH. Remove when real SMS is working.
     // Supabase's fixed-code entry is not being honoured, so the configured
-    // test number signs in through a protected server route instead.
-    if (phone === "+2348153103201" && codeToCheck === "123456") {
+    // test numbers sign in through a protected server route instead.
+    const testPhones = ["+2348153103201", "+2349133503758"];
+    if (testPhones.includes(phone) && codeToCheck === "123456") {
       const response = await fetch("/api/auth/test-login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
