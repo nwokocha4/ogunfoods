@@ -152,6 +152,17 @@ This is the most important step. **Never paste keys into your code.**
 - [ ] **Turn off the test OTP** and use real SMS (Supabase → Authentication → Providers → Phone).
 - [ ] **Add your live URL** to Supabase Authentication → URL Configuration → Redirect URLs.
 
+## Confirming a payment
+
+The owner does this in Supabase — there is no admin page in this version.
+
+1. In Supabase → Table editor → `orders`, find the order by its `LFD-####` reference.
+2. Set `status` to `confirmed`.
+3. Set `payment_confirmed_at` to the time you verified the bank transfer.
+4. Save. The customer's page updates by itself, and the order can no longer be cancelled by the customer.
+
+Never set `status` to `confirmed` without a `payment_confirmed_at` time. That timestamp is the record that payment was verified.
+
 ## Assigning an agent to an order
 
 The owner does this in Supabase — there is no admin page in this version.

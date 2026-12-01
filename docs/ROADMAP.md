@@ -73,7 +73,7 @@ The skeleton. Nothing works for a customer yet — this just makes the project r
 
 ## Phase 5: Payment and notifications
 
-- [ ] Admin confirms a payment from Supabase (sets `payment_confirmed_at`, status → `Confirmed`)
+- [x] Admin confirms a payment from Supabase (sets `payment_confirmed_at`, status → `Confirmed`)
 - [ ] Order reference matching flow verified end to end
 - [ ] Paystack integration (card/USSD)
 - [ ] SMS notifications
