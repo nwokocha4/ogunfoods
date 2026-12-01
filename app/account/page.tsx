@@ -40,7 +40,8 @@ export default async function AccountPage() {
   const label = phone.startsWith("+234")
     ? "0" + phone.slice(4)
     : phone;
- const isAgent = profile?.role === "agent";
+ const role = profile?.role ?? "customer";
+ const isAgent = role === "agent";
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-[#FFFCF7] px-6 py-10">
@@ -69,16 +70,18 @@ export default async function AccountPage() {
               {profile?.full_name?.trim() || "Not set yet"}
             </dd>
           </div>
-          <div>
-            <dt className="text-xs font-bold uppercase tracking-wider text-stone-400">
-              Role
-            </dt>
-            <dd className="mt-1">
-              <span className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-bold text-emerald-800">
-                {ROLE_LABEL[profile?.role ?? "customer"] ?? profile?.role}
-              </span>
-            </dd>
-          </div>
+          {role !== "customer" && (
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-wider text-stone-400">
+                Role
+              </dt>
+              <dd className="mt-1">
+                <span className="rounded-full bg-emerald-50 px-3 py-1 text-sm font-bold text-emerald-800">
+                  {ROLE_LABEL[role] ?? role}
+                </span>
+              </dd>
+            </div>
+          )}
         </dl>
       </div>
 
