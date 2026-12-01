@@ -5,10 +5,15 @@
 import { connection } from "next/server";
 import Link from "next/link";
 import { listRestaurants } from "@/lib/restaurants";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function Home() {
   await connection();
   const restaurants = await listRestaurants();
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-[#FFFCF7] px-6 py-10">
@@ -60,12 +65,14 @@ export default async function Home() {
         </ul>
       )}
 
-      <Link
-        href="/login"
-        className="mt-6 block rounded-xl border border-stone-300 bg-white px-4 py-3 text-center text-sm font-bold text-stone-700 transition hover:bg-stone-50"
-      >
-        Sign in
-      </Link>
+      {!user && (
+        <Link
+          href="/login"
+          className="mt-6 block rounded-xl border border-stone-300 bg-white px-4 py-3 text-center text-sm font-bold text-stone-700 transition hover:bg-stone-50"
+        >
+          Sign in
+        </Link>
+      )}
     </main>
   );
 }
