@@ -7,7 +7,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { saveName, signOut } from "./actions";
+import { signOut } from "./actions";
+import { NameEditor } from "./name-editor";
 
 export const metadata: Metadata = {
   title: "Your account — Foodrun",
@@ -67,25 +68,7 @@ export default async function AccountPage() {
               Name
             </dt>
             <dd className="mt-2">
-              <form action={saveName} className="flex gap-2">
-                <input
-                  id="full_name"
-                  name="full_name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  defaultValue={profile?.full_name?.trim() ?? ""}
-                  placeholder="Your name"
-                  aria-label="Your name"
-                  className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-                />
-                <button
-                  type="submit"
-                  className="rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-800"
-                >
-                  Save
-                </button>
-              </form>
+              <NameEditor initialName={profile?.full_name ?? ""} />
             </dd>
           </div>
           {role !== "customer" && (

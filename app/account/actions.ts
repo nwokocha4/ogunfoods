@@ -14,7 +14,7 @@ export async function saveName(formData: FormData) {
   if (!user) redirect("/login");
 
   const fullName = String(formData.get("full_name") ?? "").trim();
-  if (!fullName) redirect("/account");
+  if (!fullName) return { ok: false as const, error: "Name cannot be empty." };
 
   const { error } = await supabase
     .from("profiles")
@@ -23,11 +23,11 @@ export async function saveName(formData: FormData) {
 
   if (error) {
     console.error("Could not save profile name:", error);
-    redirect("/account");
+    return { ok: false as const, error: "Could not save name." };
   }
 
   revalidatePath("/account");
-  redirect("/account");
+  return { ok: true as const, name: fullName };
 }
 
 export async function signOut() {
