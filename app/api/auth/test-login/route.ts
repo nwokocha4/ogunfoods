@@ -5,7 +5,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
-const TEST_PHONES = ["+2348153103201", "+2349133503758"];
+const TEST_PHONES = ["+2348153103201", "+2349133503758", "+2349137137171"];
 const TEST_CODE = "123456";
 const TEST_PASSWORD = "TEMP-TEST-ONLY-123456";
 
