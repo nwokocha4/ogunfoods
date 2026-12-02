@@ -45,6 +45,15 @@ export default async function RestaurantMenuPage({
       <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-stone-900">
         {restaurant.name}
       </h1>
+      {/* Show the photo the admin linked, if they linked one. */}
+      {restaurant.image_url && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={restaurant.image_url}
+          alt={restaurant.name}
+          className="mt-4 h-44 w-full rounded-2xl object-cover"
+        />
+      )}
       {restaurant.description && (
         <p className="mt-2 text-sm leading-6 text-stone-500">
           {restaurant.description}
@@ -86,6 +95,16 @@ export default async function RestaurantMenuPage({
               key={item.id}
               className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
             >
+              {/* Dish photo first, so the card reads top-down: picture, name, price. */}
+              {item.image_url && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={item.image_url}
+                  alt={item.name}
+                  loading="lazy"
+                  className="mb-3 h-36 w-full rounded-xl object-cover"
+                />
+              )}
               <div className="flex items-start justify-between gap-3">
                 <p className="text-base font-extrabold tracking-tight text-stone-900">
                   {item.name}

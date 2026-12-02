@@ -43,8 +43,19 @@ export default async function Home() {
             <li key={r.id}>
               <Link
                 href={`/restaurants/${r.id}`}
-                className="block rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-emerald-600"
+                className="block overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:border-emerald-600"
               >
+                {/* Real photo when the admin has added one; the card still works without it. */}
+                {r.image_url && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={r.image_url}
+                    alt={r.name}
+                    loading="lazy"
+                    className="h-40 w-full object-cover"
+                  />
+                )}
+                <div className="p-5">
                 <p className="text-lg font-extrabold tracking-tight text-stone-900">
                   {r.name}
                 </p>
@@ -59,6 +70,7 @@ export default async function Home() {
                     {r.opening_hours ? ` · ${r.opening_hours}` : ""}
                   </p>
                 )}
+                </div>
               </Link>
             </li>
           ))}

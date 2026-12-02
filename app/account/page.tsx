@@ -95,6 +95,15 @@ export default async function AccountPage() {
  </Link>
  )}
 
+ {role === "admin" && (
+ <Link
+ href="/admin"
+ className="mb-3 block rounded-xl bg-emerald-700 px-4 py-3.5 text-center text-base font-bold text-white transition hover:bg-emerald-800"
+ >
+ Manage restaurants &amp; roles
+ </Link>
+ )}
+
       <form action={signOut} className="mt-5">
         <button
           type="submit"
