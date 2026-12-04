@@ -1,34 +1,14 @@
-// "My orders" — everything this customer has ever ordered (Phase 4, step 2).
+// "My orders" — orders that are still in progress.
 //
-// Newest first. The whole point of this page is that a customer can come
-// back later, see the reference, and check where the order has got to.
+// Delivered orders move to the separate history page so the customer can
+// see what is happening now without scrolling past finished orders.
 import { connection } from "next/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { listMyOrders } from "@/lib/orders";
-import { formatNaira } from "@/lib/money";
-import { STATUS_LABELS, type OrderStatus } from "@/lib/order-status";
-import { ProgressTrack } from "./progress-track";
 import { LiveOrders } from "./live-orders";
-
-// Cancelled needs to look finished-and-closed, not "in progress".
-function statusClasses(status: OrderStatus): string {
-  if (status === "cancelled") return "bg-red-50 text-red-800";
-  if (status === "delivered") return "bg-emerald-50 text-emerald-800";
-  return "bg-amber-50 text-amber-800";
-}
-
-// A short readable date, e.g. "12 Mar, 7:40 pm".
-function shortDate(iso: string): string {
-  return new Date(iso).toLocaleString("en-GB", {
-    day: "numeric",
-    month: "short",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  });
-}
+import { OrderCard } from "./order-card";
 
 export default async function MyOrdersPage() {
   await connection();
@@ -47,8 +27,14 @@ export default async function MyOrdersPage() {
       </h1>
       <LiveOrders channel="my-orders" />
       <p className="mt-2 text-sm leading-6 text-stone-500">
-        Everything you have ordered from Foodrun.
+        Orders still on the move. Delivered ones live in your history.
       </p>
+      <Link
+        href="/orders/history"
+        className="mt-3 text-sm font-bold text-emerald-800 underline"
+      >
+        See delivered order history
+      </Link>
 
       {orders.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-stone-200 bg-white p-6 text-center shadow-sm">
@@ -65,49 +51,9 @@ export default async function MyOrdersPage() {
         </div>
       ) : (
         <ul className="mt-6 space-y-3">
-          {orders.map((order) => {
-            const paid = order.status !== "received";
-            return (
-              <li key={order.id}>
-                <Link
-                  href={`/orders/${order.id}`}
-                  className="block rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-stone-300"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-base font-extrabold text-stone-900">
-                        {order.restaurant_name}
-                      </p>
-                      <p className="mt-0.5 text-xs font-semibold text-stone-400">
-                        {order.reference} · {shortDate(order.created_at)}
-                      </p>
-                    </div>
-                    <span
-                      className={
-                        "shrink-0 rounded-full px-2.5 py-1 text-xs font-bold " +
-                        statusClasses(order.status)
-                      }
-                    >
-                      {STATUS_LABELS[order.status]}
-                    </span>
-                  </div>
-
-                  <div className="mt-3 flex items-end justify-between gap-3">
-                    <p className="text-sm font-extrabold text-stone-900">
-                      {formatNaira(order.total)}
-                    </p>
-                    {!paid && (
-                      <p className="text-xs font-bold text-amber-700">
-                        Transfer needed
-                      </p>
-                    )}
-                  </div>
-
-                  <ProgressTrack status={order.status} />
-                </Link>
-              </li>
-            );
-          })}
+          {orders.map((order) => (
+            <OrderCard key={order.id} order={order} />
+          ))}
         </ul>
       )}
     </main>

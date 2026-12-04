@@ -98,15 +98,21 @@ export async function getOrder(id: string): Promise<Order | null> {
   };
 }
 
-/** Every order the signed-in customer has placed, newest first. */
-export async function listMyOrders(): Promise<Order[]> {
+/**
+ * The signed-in customer's orders, newest first.
+ * The main Orders page shows everything still in progress; history is
+ * delivered orders only, so a finished order stops cluttering the list.
+ */
+export async function listMyOrders(
+ options: { history?: boolean } = {},
+): Promise<Order[]> {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return [];
 
-  const { data } = await supabase
+  const query = supabase
     .from("orders")
     .select(
       `id, reference, status, customer_name, customer_phone,
@@ -115,8 +121,12 @@ export async function listMyOrders(): Promise<Order[]> {
        restaurants ( name ),
        delivery_areas ( name )`,
     )
-    .eq("customer_id", user.id)
-    .order("created_at", { ascending: false });
+    .eq("customer_id", user.id);
+
+  const { data } = await (options.history
+    ? query.eq("status", "delivered")
+    : query.neq("status", "delivered")
+  ).order("created_at", { ascending: false });
 
   return (data ?? []).map((order) => {
     const restaurant = Array.isArray(order.restaurants)
