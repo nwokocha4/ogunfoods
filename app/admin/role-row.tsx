@@ -46,7 +46,7 @@ export function RoleRow({ person, isMe }: { person: Person; isMe: boolean }) {
             id={`role-${person.id}`}
             name="role"
             defaultValue={person.role}
-            className="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-semibold text-stone-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+            className="input flex-1"
           >
             <option value="customer">Customer</option>
             <option value="agent">Delivery agent</option>
@@ -55,7 +55,7 @@ export function RoleRow({ person, isMe }: { person: Person; isMe: boolean }) {
           <button
             type="submit"
             disabled={pending}
-            className="rounded-xl bg-stone-900 px-3 py-2 text-sm font-bold text-white transition hover:bg-stone-800 disabled:opacity-60"
+            className="btn-primary disabled:opacity-60"
           >
             {pending ? "Saving…" : "Save"}
           </button>

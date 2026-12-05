@@ -6,7 +6,7 @@ import { useActionState } from "react";
 import { createMenuItem, type AdminActionState } from "./actions";
 
 const fieldClass =
-  "mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100";
+  "input mt-1";
 
 export type RestaurantChoice = { id: string; name: string };
 
@@ -76,7 +76,7 @@ export function MenuItemForm({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-base font-bold text-white transition hover:bg-emerald-800 disabled:opacity-60"
+        className="btn-primary w-full disabled:opacity-60"
       >
         {pending ? "Adding…" : "Add menu item"}
       </button>
